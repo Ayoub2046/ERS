@@ -1,0 +1,12 @@
+{
+  "name": "emergency-response-system",
+  "version": "1.0.0",
+  "description": "Emergency Response System (ERS) Prototype",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

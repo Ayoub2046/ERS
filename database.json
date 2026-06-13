@@ -1,0 +1,354 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "full_name": "Admin ERS",
+      "phone": "+25263123456",
+      "email": "admin@ers.com",
+      "password": "password123",
+      "role": "Administrator",
+      "status": "Active"
+    },
+    {
+      "id": 2,
+      "full_name": "Ayuob Adan Abdi",
+      "phone": "+25263222222",
+      "email": "citizen@ers.com",
+      "password": "password123",
+      "role": "Citizen",
+      "status": "Active"
+    },
+    {
+      "id": 3,
+      "full_name": "Dispatcher 01",
+      "phone": "+25263333333",
+      "email": "dispatcher@ers.com",
+      "password": "password123",
+      "role": "Dispatcher",
+      "status": "Active"
+    },
+    {
+      "id": 4,
+      "full_name": "Ambulance Crew A",
+      "phone": "+25263444444",
+      "email": "ambulance@ers.com",
+      "password": "password123",
+      "role": "Ambulance Staff",
+      "status": "Active"
+    },
+    {
+      "id": 5,
+      "full_name": "Officer Ahmed",
+      "phone": "+25263555555",
+      "email": "police@ers.com",
+      "password": "password123",
+      "role": "Police Officer",
+      "status": "Active"
+    },
+    {
+      "id": 6,
+      "full_name": "Fire Chief Warsame",
+      "phone": "+25263666666",
+      "email": "fire@ers.com",
+      "password": "password123",
+      "role": "Fire Brigade Officer",
+      "status": "Active"
+    },
+    {
+      "id": 7,
+      "full_name": "Dr. Fadumo Mohamed",
+      "phone": "+25263777777",
+      "email": "hospital@ers.com",
+      "password": "password123",
+      "role": "Hospital Staff",
+      "status": "Active"
+    }
+  ],
+  "emergency_requests": [
+    {
+      "id": "REQ-2026-001",
+      "user_id": 2,
+      "emergency_type": "Road Accident",
+      "description": "Shil baabuur oo xooggan ayaa ka dhacay agagaarka Edna Adan Hospital. Waxaa ku dhaawacantay labo qof.",
+      "latitude": 9.5592,
+      "longitude": 44.0795,
+      "status": "Completed",
+      "priority": "Critical",
+      "assigned_unit_type": "ambulance",
+      "assigned_unit_id": 1,
+      "created_at": "2026-06-13T03:42:10.585Z"
+    },
+    {
+      "id": "REQ-2026-002",
+      "user_id": 2,
+      "emergency_type": "Fire Emergency",
+      "description": "Dab ayaa ka kacay guri ku yaal agagaarka Shacabka.",
+      "latitude": 9.554,
+      "longitude": 44.056,
+      "status": "Assigned",
+      "priority": "High",
+      "assigned_unit_type": "fire",
+      "assigned_unit_id": 1,
+      "created_at": "2026-06-13T05:42:10.590Z"
+    },
+    {
+      "id": "REQ-2026-003",
+      "user_id": 2,
+      "emergency_type": "Road Accident",
+      "description": "CRITICAL: Urgent SOS button triggered from mobile device. Immediate response required.",
+      "latitude": 9.5624,
+      "longitude": 44.0677,
+      "status": "Completed",
+      "priority": "Critical",
+      "assigned_unit_type": "ambulance",
+      "assigned_unit_id": 1,
+      "created_at": "2026-06-13T05:42:44.495Z"
+    },
+    {
+      "id": "REQ-2026-004",
+      "user_id": 2,
+      "emergency_type": "Road Accident",
+      "description": "CRITICAL: Urgent SOS button triggered from mobile device. Immediate response required.",
+      "latitude": 9.566013562517105,
+      "longitude": 44.06888517956606,
+      "status": "Completed",
+      "priority": "Critical",
+      "assigned_unit_type": "ambulance",
+      "assigned_unit_id": 2,
+      "created_at": "2026-06-13T05:49:36.786Z"
+    },
+    {
+      "id": "REQ-2026-005",
+      "user_id": 2,
+      "emergency_type": "Road Accident",
+      "description": "[AI Pre-Classified as Road Accident] Vehicle impact detected.",
+      "latitude": 9.566013562517105,
+      "longitude": 44.06888517956606,
+      "status": "Assigned",
+      "priority": "Critical",
+      "assigned_unit_type": "ambulance",
+      "assigned_unit_id": 1,
+      "created_at": "2026-06-13T05:53:23.839Z"
+    },
+    {
+      "id": "REQ-2026-006",
+      "user_id": 2,
+      "emergency_type": "Road Accident",
+      "description": "CRITICAL: Urgent SOS button triggered from mobile device. Immediate response required.",
+      "latitude": 9.563001129687251,
+      "longitude": 44.06864827580781,
+      "status": "Assigned",
+      "priority": "Critical",
+      "assigned_unit_type": "ambulance",
+      "assigned_unit_id": 2,
+      "created_at": "2026-06-13T07:52:18.865Z"
+    }
+  ],
+  "ambulances": [
+    {
+      "id": 1,
+      "vehicle_number": "AMB-01-ERS",
+      "driver_name": "Saeed Ali",
+      "status": "Assigned",
+      "latitude": 9.561500000000008,
+      "longitude": 44.06450000000002
+    },
+    {
+      "id": 2,
+      "vehicle_number": "AMB-02-ERS",
+      "driver_name": "Nasra Omer",
+      "status": "Assigned",
+      "latitude": 9.5665,
+      "longitude": 44.0755
+    }
+  ],
+  "hospitals": [
+    {
+      "id": 1,
+      "hospital_name": "Hargeisa Group Hospital",
+      "location": "Central Hargeisa",
+      "beds_available": 14,
+      "icu_beds": 3,
+      "doctors_available": 4,
+      "blood_bags_available": 22,
+      "latitude": 9.5615,
+      "longitude": 44.0645
+    },
+    {
+      "id": 2,
+      "hospital_name": "Edna Adan University Hospital",
+      "location": "Edna Road",
+      "beds_available": 41,
+      "icu_beds": 6,
+      "doctors_available": 10,
+      "blood_bags_available": 100,
+      "latitude": 9.5585,
+      "longitude": 44.081
+    },
+    {
+      "id": 3,
+      "hospital_name": "Gargaar Hospital",
+      "location": "Airport Road",
+      "beds_available": 20,
+      "icu_beds": 5,
+      "doctors_available": 6,
+      "blood_bags_available": 30,
+      "latitude": 9.5665,
+      "longitude": 44.0755
+    }
+  ],
+  "police_units": [
+    {
+      "id": 1,
+      "station_name": "Central Police Station",
+      "officers": 5,
+      "vehicle_number": "POL-01-ERS",
+      "status": "Available",
+      "latitude": 9.563,
+      "longitude": 44.061
+    },
+    {
+      "id": 2,
+      "station_name": "Koodbuur Police Station",
+      "officers": 3,
+      "vehicle_number": "POL-02-ERS",
+      "status": "Available",
+      "latitude": 9.572,
+      "longitude": 44.053
+    }
+  ],
+  "fire_units": [
+    {
+      "id": 1,
+      "station_name": "Central Fire Station",
+      "vehicles": 2,
+      "vehicle_number": "FIRE-01-ERS",
+      "status": "Assigned",
+      "latitude": 9.56,
+      "longitude": 44.07
+    },
+    {
+      "id": 2,
+      "station_name": "Shacab Fire Station",
+      "vehicles": 1,
+      "vehicle_number": "FIRE-02-ERS",
+      "status": "Available",
+      "latitude": 9.555,
+      "longitude": 44.055
+    }
+  ],
+  "notifications": [
+    {
+      "id": 1,
+      "user_id": 2,
+      "message": "Welcome to Emergency Response System (ERS)",
+      "type": "System",
+      "created_at": "2026-06-13T05:42:10.590Z"
+    },
+    {
+      "id": 2,
+      "user_id": 3,
+      "message": "New Road Accident (Critical) reported at coordinates: 9.5624, 44.0677",
+      "type": "Emergency",
+      "created_at": "2026-06-13T05:42:44.495Z"
+    },
+    {
+      "id": 3,
+      "user_id": 2,
+      "message": "Incident REQ-2026-003 has been updated to status: Assigned",
+      "type": "Update",
+      "created_at": "2026-06-13T05:43:26.070Z"
+    },
+    {
+      "id": 4,
+      "user_id": 2,
+      "message": "Incident REQ-2026-003 has been updated to status: On The Way",
+      "type": "Update",
+      "created_at": "2026-06-13T05:44:00.648Z"
+    },
+    {
+      "id": 5,
+      "user_id": 2,
+      "message": "Incident REQ-2026-003 has been updated to status: Arrived",
+      "type": "Update",
+      "created_at": "2026-06-13T05:44:13.242Z"
+    },
+    {
+      "id": 6,
+      "user_id": 2,
+      "message": "Incident REQ-2026-003 has been updated to status: At Hospital",
+      "type": "Update",
+      "created_at": "2026-06-13T05:44:22.363Z"
+    },
+    {
+      "id": 7,
+      "user_id": 2,
+      "message": "Incident REQ-2026-003 has been updated to status: Completed",
+      "type": "Update",
+      "created_at": "2026-06-13T05:45:44.330Z"
+    },
+    {
+      "id": 8,
+      "user_id": 3,
+      "message": "New Road Accident (Critical) reported at coordinates: 9.5660, 44.0689",
+      "type": "Emergency",
+      "created_at": "2026-06-13T05:49:36.787Z"
+    },
+    {
+      "id": 9,
+      "user_id": 2,
+      "message": "Incident REQ-2026-004 has been updated to status: Assigned",
+      "type": "Update",
+      "created_at": "2026-06-13T05:49:48.112Z"
+    },
+    {
+      "id": 10,
+      "user_id": 2,
+      "message": "Incident REQ-2026-002 has been updated to status: Assigned",
+      "type": "Update",
+      "created_at": "2026-06-13T05:50:01.843Z"
+    },
+    {
+      "id": 11,
+      "user_id": 2,
+      "message": "Incident REQ-2026-004 has been updated to status: Completed",
+      "type": "Update",
+      "created_at": "2026-06-13T05:52:08.147Z"
+    },
+    {
+      "id": 12,
+      "user_id": 2,
+      "message": "Incident REQ-2026-004 has been updated to status: Completed",
+      "type": "Update",
+      "created_at": "2026-06-13T05:52:08.172Z"
+    },
+    {
+      "id": 13,
+      "user_id": 3,
+      "message": "New Road Accident (Critical) reported at coordinates: 9.5660, 44.0689",
+      "type": "Emergency",
+      "created_at": "2026-06-13T05:53:23.839Z"
+    },
+    {
+      "id": 14,
+      "user_id": 3,
+      "message": "New Road Accident (Critical) reported at coordinates: 9.5630, 44.0686",
+      "type": "Emergency",
+      "created_at": "2026-06-13T07:52:18.866Z"
+    },
+    {
+      "id": 15,
+      "user_id": 2,
+      "message": "Incident REQ-2026-005 has been updated to status: Assigned",
+      "type": "Update",
+      "created_at": "2026-06-13T07:52:28.607Z"
+    },
+    {
+      "id": 16,
+      "user_id": 2,
+      "message": "Incident REQ-2026-006 has been updated to status: Assigned",
+      "type": "Update",
+      "created_at": "2026-06-13T07:52:58.550Z"
+    }
+  ]
+}

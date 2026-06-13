@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency Response System (ERS) - Control Room & Emergency Portal</title>
+  <!-- Google Fonts: Inter and Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome for Premium Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Leaflet CSS for Maps -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <!-- Custom Styling -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dark-theme">
+  <!-- Role Switcher & Header -->
+  <header class="app-header">
+    <div class="header-logo">
+      <div class="logo-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+      <div class="logo-text">
+        <h1>ERS</h1>
+        <span>Emergency Response System</span>
+      </div>
+    </div>
+    <div class="role-selector">
+      <button class="role-btn active" data-role="citizen"><i class="fa-solid fa-user"></i> Citizen</button>
+      <button class="role-btn" data-role="dispatcher"><i class="fa-solid fa-headset"></i> Dispatcher</button>
+      <button class="role-btn" data-role="responder"><i class="fa-solid fa-truck-medical"></i> Responders</button>
+      <button class="role-btn" data-role="hospital"><i class="fa-solid fa-hospital-user"></i> Hospital</button>
+      <button class="role-btn" data-role="analytics"><i class="fa-solid fa-chart-line"></i> Analytics & AI</button>
+    </div>
+    <div class="header-status">
+      <span class="pulse-indicator"></span>
+      <span class="status-text">SYSTEM ONLINE (HARGEISA)</span>
+    </div>
+  </header>
+
+  <main class="app-container">
+    
+    <!-- CITIZEN VIEW -->
+    <section id="citizen-view" class="view-panel active">
+      <div class="citizen-layout">
+        <!-- SOS Trigger Card -->
+        <div class="card glass-card sos-card">
+          <div class="card-header">
+            <h2><i class="fa-solid fa-circle-exclamation text-danger"></i> EMERGENCY SOS</h2>
+            <p>Press the button below to instantly broadcast your GPS location and request aid.</p>
+          </div>
+          <div class="sos-trigger-container">
+            <button id="sos-btn" class="sos-button">
+              <span class="sos-glow"></span>
+              <span class="sos-text">SOS</span>
+            </button>
+            <div class="sos-status-label" id="sos-status-label">Ready to broadcast</div>
+          </div>
+          <div class="citizen-location-info">
+            <i class="fa-solid fa-location-crosshairs"></i>
+            <span id="citizen-coords">Detecting GPS Coordinates...</span>
+          </div>
+        </div>
+
+        <!-- Incident Form Details -->
+        <div class="card glass-card">
+          <div class="card-header">
+            <h3>Incident Details</h3>
+          </div>
+          <div class="card-body">
+            <div class="form-group">
+              <label for="citizen-emergency-type">Emergency Category</label>
+              <select id="citizen-emergency-type" class="form-control">
+                <option value="Road Accident">Road Accident (Shil Gaari)</option>
+                <option value="Medical Emergency">Medical Emergency (Xaalad Caafimaad)</option>
+                <option value="Fire Emergency">Fire Emergency (Dab)</option>
+                <option value="Security Emergency">Security/Crime (Amni/Dambi)</option>
+                <option value="Flood">Flood (Fatahaad)</option>
+                <option value="Building Collapse">Building Collapse (Dhismo Dumay)</option>
+                <option value="Other Emergencies">Other Emergency (Kuwa kale)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="citizen-description">Describe what is happening</label>
+              <textarea id="citizen-description" placeholder="Describe details (injuries, fire size, suspects, etc.)..." class="form-control" rows="3"></textarea>
+            </div>
+            
+            <!-- Multimedia Upload (Mocks) -->
+            <div class="media-upload-section">
+              <label>Attach Evidence (Optional)</label>
+              <div class="upload-options">
+                <button type="button" class="upload-btn" id="upload-photo-btn"><i class="fa-solid fa-camera"></i> Photo</button>
+                <button type="button" class="upload-btn" id="upload-video-btn"><i class="fa-solid fa-video"></i> Video</button>
+                <button type="button" class="upload-btn" id="upload-voice-btn"><i class="fa-solid fa-microphone"></i> Voice Record</button>
+              </div>
+              <div class="uploaded-files-preview" id="files-preview">
+                <!-- Preview items added dynamically -->
+              </div>
+            </div>
+
+            <!-- AI Assist Button -->
+            <button id="ai-classify-btn" class="btn btn-secondary w-full"><i class="fa-solid fa-brain"></i> AI Pre-Classify Incident</button>
+            
+            <button id="submit-emergency-btn" class="btn btn-danger w-full mt-3"><i class="fa-solid fa-paper-plane"></i> Submit Request</button>
+          </div>
+        </div>
+
+        <!-- Tracker Panel -->
+        <div class="card glass-card tracker-card">
+          <div class="card-header">
+            <h3>Active Tracking & Status</h3>
+          </div>
+          <div class="card-body" id="tracker-body">
+            <div class="no-active-request">
+              <i class="fa-solid fa-shield-halved"></i>
+              <p>No active emergencies reported. Your reports will be tracked here in real-time.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Guidance Chat -->
+        <div class="card glass-card chat-card">
+          <div class="card-header">
+            <h3><i class="fa-solid fa-robot text-accent"></i> AI First Aid Assistant</h3>
+            <p>Instant CPR & first aid instructions while you wait for responders.</p>
+          </div>
+          <div class="chat-container">
+            <div class="chat-messages" id="chat-messages">
+              <div class="chat-msg bot">
+                <div class="msg-content">Hello! I am your AI First Aid Assistant. If you are facing an emergency, ask me for immediate guidance (e.g. "How to do CPR?", "Bleeding control").</div>
+              </div>
+            </div>
+            <div class="chat-input-wrapper">
+              <input type="text" id="chat-input" placeholder="Ask for emergency guidance..." class="form-control">
+              <button id="send-chat-btn" class="btn btn-accent"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DISPATCHER VIEW -->
+    <section id="dispatcher-view" class="view-panel">
+      <div class="dispatcher-layout">
+        <!-- Sidebar Controllers -->
+        <div class="dispatcher-sidebar">
+          
+          <!-- Incoming Requests (Triage) -->
+          <div class="card glass-card triage-panel">
+            <div class="card-header flex justify-between align-center">
+              <h3>Incoming Alerts (<span id="triage-count">0</span>)</h3>
+              <span class="badge badge-critical" id="live-requests-badge">LIVE MONITORING</span>
+            </div>
+            <div class="request-list" id="triage-list">
+              <!-- Dynamically populated requests -->
+            </div>
+          </div>
+
+          <!-- Active Responder Statuses -->
+          <div class="card glass-card units-panel">
+            <div class="card-header">
+              <h3>Available Emergency Units</h3>
+            </div>
+            <div class="unit-group-tabs">
+              <button class="unit-tab active" data-unit-tab="all">All</button>
+              <button class="unit-tab" data-unit-tab="ambulance"><i class="fa-solid fa-truck-medical"></i> AMB</button>
+              <button class="unit-tab" data-unit-tab="police"><i class="fa-solid fa-shield-halved"></i> POL</button>
+              <button class="unit-tab" data-unit-tab="fire"><i class="fa-solid fa-fire-extinguisher"></i> FIRE</button>
+            </div>
+            <div class="units-list" id="dispatcher-units-list">
+              <!-- Dynamically populated units -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Center Map Dashboard -->
+        <div class="map-wrapper card glass-card">
+          <div class="map-controls">
+            <div class="map-legend">
+              <div class="legend-item"><span class="marker-dot incident-dot"></span> Incident</div>
+              <div class="legend-item"><span class="marker-dot amb-dot"></span> Ambulance</div>
+              <div class="legend-item"><span class="marker-dot pol-dot"></span> Police</div>
+              <div class="legend-item"><span class="marker-dot fire-dot"></span> Fire Unit</div>
+            </div>
+            <button id="toggle-heatmap" class="btn btn-secondary btn-sm"><i class="fa-solid fa-circle-nodes"></i> Toggle Risk Heatmap</button>
+          </div>
+          <div id="dispatcher-map"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESPONDERS VIEW -->
+    <section id="responder-view" class="view-panel">
+      <div class="responder-layout">
+        <!-- Responder Select Card -->
+        <div class="card glass-card select-unit-card">
+          <div class="card-header">
+            <h3>Select Your Unit Terminal</h3>
+          </div>
+          <div class="card-body">
+            <div class="form-group">
+              <label for="select-responder-unit">Choose Unit</label>
+              <select id="select-responder-unit" class="form-control">
+                <option value="">-- Choose Unit --</option>
+                <optgroup label="Ambulance Staff">
+                  <option value="ambulance-1">Ambulance AMB-01 (Saeed Ali)</option>
+                  <option value="ambulance-2">Ambulance AMB-02 (Nasra Omer)</option>
+                </optgroup>
+                <optgroup label="Police Officers">
+                  <option value="police-1">Police Patrol POL-01 (Officer Ahmed)</option>
+                  <option value="police-2">Police Patrol POL-02 (Officer Osman)</option>
+                </optgroup>
+                <optgroup label="Fire Brigade">
+                  <option value="fire-1">Fire Unit FIRE-01 (Chief Warsame)</option>
+                  <option value="fire-2">Fire Unit FIRE-02 (Station 2)</option>
+                </optgroup>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Responder Dashboard (Hidden until unit is selected) -->
+        <div id="responder-active-terminal" class="responder-terminal-grid disabled">
+          
+          <!-- Assigned Incident Info -->
+          <div class="card glass-card assignment-card">
+            <div class="card-header">
+              <h2>Active Dispatch Assignment</h2>
+              <span class="badge badge-warning" id="responder-assignment-id">NO ACTIVE JOB</span>
+            </div>
+            <div class="card-body" id="responder-assignment-details">
+              <div class="empty-state">
+                <i class="fa-solid fa-list-check"></i>
+                <p>Standing by. Waiting for dispatches from the Control Room.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Route Navigation Map -->
+          <div class="card glass-card route-map-card">
+            <div class="card-header">
+              <h3>Route Navigation</h3>
+            </div>
+            <div id="responder-map" style="height: 350px; border-radius: 8px;"></div>
+          </div>
+
+          <!-- Status Controls -->
+          <div class="card glass-card status-controls-card">
+            <div class="card-header">
+              <h3>Job Progress Status</h3>
+            </div>
+            <div class="card-body">
+              <div class="status-flow-buttons">
+                <button class="status-flow-btn" id="btn-status-way" disabled><i class="fa-solid fa-circle-arrow-right"></i> Set: On the Way</button>
+                <button class="status-flow-btn" id="btn-status-arrived" disabled><i class="fa-solid fa-location-dot"></i> Set: Arrived at Scene</button>
+                <button class="status-flow-btn" id="btn-status-hospital" disabled><i class="fa-solid fa-hospital"></i> Set: Patient Picked / At Hospital</button>
+                <button class="status-flow-btn" id="btn-status-completed" disabled><i class="fa-solid fa-circle-check"></i> Set: Incident Completed</button>
+              </div>
+
+              <!-- Evidence Upload Panel -->
+              <div class="responder-report-panel mt-4">
+                <h4>Incident Report & Case Notes</h4>
+                <div class="form-group mt-2">
+                  <textarea id="responder-notes" class="form-control" placeholder="Add report case notes here..." rows="3"></textarea>
+                </div>
+                <button id="responder-submit-report" class="btn btn-secondary w-full"><i class="fa-solid fa-file-shield"></i> Submit Case Notes & Clear Unit</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- HOSPITAL VIEW -->
+    <section id="hospital-view" class="view-panel">
+      <div class="hospital-layout">
+        <!-- Hospital Resource Modifiers -->
+        <div class="card glass-card hospital-resource-card">
+          <div class="card-header">
+            <h3><i class="fa-solid fa-hospital text-accent"></i> Hospital Resources Panel</h3>
+            <p>Update hospital status so dispatcher knows where to route patients.</p>
+          </div>
+          <div class="card-body">
+            <div class="form-group">
+              <label for="select-manage-hospital">Select Hospital to Manage</label>
+              <select id="select-manage-hospital" class="form-control">
+                <option value="1">Hargeisa Group Hospital</option>
+                <option value="2">Edna Adan University Hospital</option>
+                <option value="3">Gargaar Hospital</option>
+              </select>
+            </div>
+            <hr class="divider">
+            <div class="resource-sliders mt-3">
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>Beds Available</span>
+                  <strong id="val-beds">15</strong>
+                </div>
+                <input type="range" id="slider-beds" min="0" max="50" value="15" class="range-slider">
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>ICU Beds Available</span>
+                  <strong id="val-icu">3</strong>
+                </div>
+                <input type="range" id="slider-icu" min="0" max="10" value="3" class="range-slider">
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>On-Duty Doctors</span>
+                  <strong id="val-doctors">4</strong>
+                </div>
+                <input type="range" id="slider-doctors" min="0" max="15" value="4" class="range-slider">
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>Blood Bags Available (Units)</span>
+                  <strong id="val-blood">22</strong>
+                </div>
+                <input type="range" id="slider-blood" min="0" max="100" value="22" class="range-slider">
+              </div>
+            </div>
+            <button id="save-hospital-resources" class="btn btn-accent w-full mt-4"><i class="fa-solid fa-save"></i> Save Resource Capacity</button>
+          </div>
+        </div>
+
+        <!-- Incoming Ambulance Alert Board -->
+        <div class="card glass-card hospital-alerts-card">
+          <div class="card-header flex justify-between align-center">
+            <h3>Emergency Admissions & Incoming Transports</h3>
+            <span class="badge badge-danger" id="hospital-alert-count">0 ACTIVE</span>
+          </div>
+          <div class="card-body" id="hospital-alerts-list">
+            <div class="empty-state">
+              <i class="fa-solid fa-bed-pulse"></i>
+              <p>No ambulances currently en route to this hospital.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Overall Hospital Capacity Overview -->
+        <div class="card glass-card all-hospitals-overview">
+          <div class="card-header">
+            <h3>Regional Hospital Capacities</h3>
+          </div>
+          <div class="card-body">
+            <div class="hospital-grid-cards" id="hospital-grid-overview">
+              <!-- Injected dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALYTICS & AI VIEW -->
+    <section id="analytics-view" class="view-panel">
+      <div class="analytics-layout">
+        <!-- Row 1: KPI Stats -->
+        <div class="kpi-row">
+          <div class="kpi-card glass-card">
+            <div class="kpi-icon bg-info"><i class="fa-solid fa-truck-fire"></i></div>
+            <div class="kpi-data">
+              <h4 id="kpi-total-incidents">2</h4>
+              <span>Total Emergency Incidents</span>
+            </div>
+          </div>
+
+          <div class="kpi-card glass-card">
+            <div class="kpi-icon bg-success"><i class="fa-solid fa-stopwatch"></i></div>
+            <div class="kpi-data">
+              <h4 id="kpi-avg-response">8.5 min</h4>
+              <span>Avg. Response Time</span>
+            </div>
+          </div>
+
+          <div class="kpi-card glass-card">
+            <div class="kpi-icon bg-warning"><i class="fa-solid fa-circle-nodes"></i></div>
+            <div class="kpi-data">
+              <h4 id="kpi-resolved">50%</h4>
+              <span>Resolution Rate</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Charts -->
+        <div class="charts-row">
+          <!-- Trends -->
+          <div class="card glass-card chart-container-card">
+            <div class="card-header">
+              <h3>Incident Trends</h3>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="chart-trends"></canvas>
+            </div>
+          </div>
+
+          <!-- Distribution -->
+          <div class="card glass-card chart-container-card">
+            <div class="card-header">
+              <h3>Incidents by Department</h3>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="chart-departments"></canvas>
+            </div>
+          </div>
+
+          <!-- Response times -->
+          <div class="card glass-card chart-container-card">
+            <div class="card-header">
+              <h3>Response Time by Priority</h3>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="chart-response-time"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3: AI Classification & Prediction Modules -->
+        <div class="ai-features-row">
+          <!-- Classifier Simulation -->
+          <div class="card glass-card ai-classifier-card">
+            <div class="card-header">
+              <h3><i class="fa-solid fa-brain text-accent"></i> AI Incident Classification Sandbox</h3>
+              <p>Simulate an AI model analyzing an emergency report (audio/image description).</p>
+            </div>
+            <div class="card-body">
+              <div class="form-group">
+                <label for="ai-sandbox-text">Incident Text or Report Script</label>
+                <textarea id="ai-sandbox-text" class="form-control" rows="3" placeholder="E.g., Waxaa jira dab xoogan oo ka kacay guriga agtiisa, qiiq madow baa baxaya..."></textarea>
+              </div>
+              <button id="ai-sandbox-classify-btn" class="btn btn-accent w-full"><i class="fa-solid fa-wand-magic-sparkles"></i> Classify via AI Model</button>
+              
+              <div class="ai-classification-result hidden" id="ai-classification-result">
+                <h4>AI Classification Result:</h4>
+                <div class="result-badge flex align-center justify-between">
+                  <span id="ai-result-label" class="badge badge-critical">Fire Emergency</span>
+                  <strong id="ai-result-conf">94% Confidence</strong>
+                </div>
+                <p class="mt-2" id="ai-result-desc">Flame and heavy smoke detected.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Prediction Hotspots -->
+          <div class="card glass-card ai-prediction-card">
+            <div class="card-header">
+              <h3><i class="fa-solid fa-satellite"></i> AI Predictive Analysis</h3>
+              <p>Predicted risk layers based on historical climate, traffic and security trends in Hargeisa.</p>
+            </div>
+            <div class="card-body">
+              <div class="prediction-list">
+                <div class="prediction-item">
+                  <div class="pred-title">
+                    <span>Flood Risk (Fatahaad)</span>
+                    <span class="badge badge-warning">Medium Risk</span>
+                  </div>
+                  <p>Agagaarka dooxa Hargeisa haddii roob xooggani da'o.</p>
+                  <div class="progress-bar"><div class="progress-fill bg-warning" style="width: 55%"></div></div>
+                </div>
+
+                <div class="prediction-item">
+                  <div class="pred-title">
+                    <span>High Accident Area (Shilal)</span>
+                    <span class="badge badge-danger">High Risk</span>
+                  </div>
+                  <p>Wadada marta Jigjiga Yar iyo isbitaalka Edna Adan hortiisa.</p>
+                  <div class="progress-bar"><div class="progress-fill bg-danger" style="width: 85%"></div></div>
+                </div>
+
+                <div class="prediction-item">
+                  <div class="pred-title">
+                    <span>Crime/Security Hotspot (Amni)</span>
+                    <span class="badge badge-success">Low Risk</span>
+                  </div>
+                  <p>Agagaarka xaafada Shacabka.</p>
+                  <div class="progress-bar"><div class="progress-fill bg-success" style="width: 25%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Notification Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Leaflet Map JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Application Logic Modules -->
+  <script src="/js/api.js"></script>
+  <script src="/js/map.js"></script>
+  <script src="/js/citizen.js"></script>
+  <script src="/js/dispatcher.js"></script>
+  <script src="/js/responder.js"></script>
+  <script src="/js/hospital.js"></script>
+  <script src="/js/analytics.js"></script>
+  <script src="/js/ai.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
